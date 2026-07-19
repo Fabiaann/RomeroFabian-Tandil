@@ -1,0 +1,73 @@
+<div class="container mt-4">
+
+  <div class="card shadow-sm">
+    <div class="card-header bg-primary text-white">
+      <h3 class="mb-0">Viajes disponibles</h3>
+    </div>
+    <div class="card-body p-0">
+      <table class="table table-hover table-striped mb-0">
+        <thead class="table-light">
+          <tr>
+            <th>Producto</th>
+            <th>Tipo De Carga</th>
+            <th>Origen</th>
+            <th>Destino</th>
+            <th>Seleccion de camiones</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for( viaje of (viajes$ | async) ; track $index){
+          <tr>
+            <td>{{ viaje.producto }}</td>
+            <td>{{ viaje.tipoDeCarga }}</td>
+            <td>{{ viaje.origen }}</td>
+            <td>{{ viaje.destino }}</td>
+            <td>
+              <button class="btn btn-outline-primary btn-sm" (click)="buscarCamion(viaje)">
+                Buscar Camion
+              </button>
+            </td>
+          </tr>
+
+          }
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  @if(viajeSeleccionado){
+  <div>
+
+    <div class="modal-backdrop fade show"></div>
+
+
+    <div class="modal fade show d-block" tabindex="-1" role="dialog" style="background: rgba(0,0,0,0.1);">
+      <div class="modal-dialog modal-dialog-centered" role="document">
+        <div class="modal-content border-success shadow-lg">
+
+
+          <div class="modal-header bg-success text-white">
+            <h5 class="modal-title fw-bold ">Selecciona un camion</h5>
+            <button type="button" class="btn-close btn-close-white" (click)="cancelarSeleccion()"
+              aria-label="Close"></button>
+          </div>
+
+
+          <div class="modal-body p-0">
+
+
+            <app-seleccionar-camion [listaCamiones]="(camiones$ | async)"
+              [tipoDeCargaViaje]="viajeSeleccionado.tipoDeCarga" (CamionSeleccionado)="asignarCamionConfirmado($event)">
+            </app-seleccionar-camion>
+
+          </div>
+
+
+
+        </div>
+      </div>
+    </div>
+  </div>
+  }
+</div>
+<div>

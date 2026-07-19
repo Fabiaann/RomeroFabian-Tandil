@@ -1,0 +1,16 @@
+<h2>Asignaciones</h2>
+
+@for (viaje of asignaciones; track $index) {
+
+<div class="card">
+  <p>{{ viaje.producto }}</p>
+  <p>{{ viaje.origen }} → {{ viaje.destino }}</p>
+
+  <p><b>Camión:</b> {{ viaje.camion?.chofer }}</p>
+</div>
+
+}<div class="mt-3 mb-3">
+  <button class="btn btn-outline-danger btn-sm" (click)="viajesService.resetearAsignaciones()">
+    Limpiar todas las asignaciones
+  </button>
+</div>
